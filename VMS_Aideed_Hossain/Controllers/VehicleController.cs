@@ -19,7 +19,7 @@ public class VehicleController : Controller
         return View(await _context.Vehicles.ToListAsync());
     }
 
-    // GET: VEHICLES/Details/5
+    // GET: VEHICLES/Details/5 
     public async Task<IActionResult> Details(int? vehicleid)
     {
         if (vehicleid == null)
