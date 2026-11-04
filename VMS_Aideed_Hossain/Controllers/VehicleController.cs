@@ -20,15 +20,15 @@ public class VehicleController : Controller
     }
 
     // GET: VEHICLES/Details/5
-    public async Task<IActionResult> Details(int? id)
+    public async Task<IActionResult> Details(int? vehicleid)
     {
-        if (id == null)
+        if (vehicleid == null)
         {
             return NotFound();
         }
 
         var vehicle = await _context.Vehicles
-            .FirstOrDefaultAsync(m => m.Id == id);
+            .FirstOrDefaultAsync(m => m.VehicleId == vehicleid);
         if (vehicle == null)
         {
             return NotFound();
@@ -48,7 +48,7 @@ public class VehicleController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,Make,Type,PurchaseDate,Year,Price")] Vehicle vehicle)
+    public async Task<IActionResult> Create([Bind("VehicleId,Make,Type,PurchaseDate,Year,Price")] Vehicle vehicle)
     {
         if (ModelState.IsValid)
         {
@@ -60,14 +60,14 @@ public class VehicleController : Controller
     }
 
     // GET: VEHICLES/Edit/5
-    public async Task<IActionResult> Edit(int? id)
+    public async Task<IActionResult> Edit(int? vehicleid)
     {
-        if (id == null)
+        if (vehicleid == null)
         {
             return NotFound();
         }
 
-        var vehicle = await _context.Vehicles.FindAsync(id);
+        var vehicle = await _context.Vehicles.FindAsync(vehicleid);
         if (vehicle == null)
         {
             return NotFound();
@@ -80,9 +80,9 @@ public class VehicleController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,Make,Type,PurchaseDate,Year,Price")] Vehicle vehicle)
+    public async Task<IActionResult> Edit(int? vehicleid, [Bind("VehicleId,Make,Type,PurchaseDate,Year,Price")] Vehicle vehicle)
     {
-        if (id != vehicle.Id)
+        if (vehicleid != vehicle.VehicleId)
         {
             return NotFound();
         }
@@ -96,7 +96,7 @@ public class VehicleController : Controller
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!VehicleExists(vehicle.Id))
+                if (!VehicleExists(vehicle.VehicleId))
                 {
                     return NotFound();
                 }
@@ -111,15 +111,15 @@ public class VehicleController : Controller
     }
 
     // GET: VEHICLES/Delete/5
-    public async Task<IActionResult> Delete(int? id)
+    public async Task<IActionResult> Delete(int? vehicleid)
     {
-        if (id == null)
+        if (vehicleid == null)
         {
             return NotFound();
         }
 
         var vehicle = await _context.Vehicles
-            .FirstOrDefaultAsync(m => m.Id == id);
+            .FirstOrDefaultAsync(m => m.VehicleId == vehicleid);
         if (vehicle == null)
         {
             return NotFound();
@@ -131,9 +131,9 @@ public class VehicleController : Controller
     // POST: VEHICLES/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id)
+    public async Task<IActionResult> DeleteConfirmed(int? vehicleid)
     {
-        var vehicle = await _context.Vehicles.FindAsync(id);
+        var vehicle = await _context.Vehicles.FindAsync(vehicleid);
         if (vehicle != null)
         {
             _context.Vehicles.Remove(vehicle);
@@ -143,8 +143,8 @@ public class VehicleController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    private bool VehicleExists(int? id)
+    private bool VehicleExists(int? vehicleid)
     {
-        return _context.Vehicles.Any(e => e.Id == id);
+        return _context.Vehicles.Any(e => e.VehicleId == vehicleid);
     }
 }
