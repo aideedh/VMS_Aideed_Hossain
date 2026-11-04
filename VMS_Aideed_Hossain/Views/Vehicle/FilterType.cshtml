@@ -1,0 +1,48 @@
+﻿@model IEnumerable<VMS_Aideed_Hossain.Models.Vehicle>
+@using VMS_Aideed_Hossain.Models
+
+@{
+    ViewData["Title"] = "Filter by Type";
+}
+
+<h1>Filter by Type</h1>
+
+<form asp-action="FilterType" method="get">
+    <div class="form-group">
+        <label>Vehicle Type</label>
+        @Html.DropDownList("type",
+        Html.GetEnumSelectList<VehicleType>(),
+                "All Types",
+                new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Search" class="btn btn-primary" />
+    </div>
+</form>
+
+<hr />
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Make</th>
+            <th>Purchase Date</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(model => item.Make)</td>
+                <td>@item.PurchaseDate.ToString("yyyy-MM-dd")</td>
+                <td>@item.Price.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    <a asp-controller="Home" asp-action="Index">Back to Home</a>
+</div>

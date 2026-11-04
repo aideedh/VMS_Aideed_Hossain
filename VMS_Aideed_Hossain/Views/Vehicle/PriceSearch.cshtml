@@ -1,0 +1,57 @@
+﻿@model IEnumerable<VMS_Aideed_Hossain.Models.Vehicle>
+
+@{
+    ViewData["Title"] = "Price Search";
+}
+
+<h1>Price Search</h1>
+
+<form asp-action="PriceSearch" method="get">
+    <div class="form-group">
+        <label>Enter Price</label>
+        <input type="number" name="price" step="0.01"
+               min="0" class="form-control"
+               value="@ViewBag.SearchPrice" />
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Search" class="btn btn-primary" />
+    </div>
+</form>
+
+<hr />
+
+@if (!Model.Any())
+{
+    <p>No vehicles found matching your search.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Make</th>
+                <th>Type</th>
+                <th>Purchase Date</th>
+                <th>Year</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(model => item.Make)</td>
+                    <td>@Html.DisplayFor(model => item.Type)</td>
+                    <td>@item.PurchaseDate.ToString("yyyy-MM-dd")</td>
+                    <td>@Html.DisplayFor(model => item.Year)</td>
+                    <td>@item.Price.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div>
+    <a asp-controller="Home" asp-action="Index">Back to Home</a>
+</div>

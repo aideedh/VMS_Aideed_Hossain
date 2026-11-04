@@ -143,6 +143,47 @@ public class VehicleController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+
+    // LINQ 
+
+
+    // GET: VEHICLES/FilterType
+    public async Task<IActionResult> FilterType(VehicleType? type)
+    {
+        var vehicles = _context.Vehicles.AsQueryable();
+
+        if (type.HasValue)
+        {
+            vehicles = vehicles.Where(v => v.Type == type.Value);
+        }
+
+        ViewBag.SelectedType = type;
+
+        return View(await vehicles.ToListAsync());
+    }
+
+    // GET: VEHICLES/PriceSearch
+    public async Task<IActionResult> PriceSearch(decimal? price)
+    {
+        var vehicles = _context.Vehicles.AsQueryable();
+
+        if (price.HasValue)
+        {
+            vehicles = vehicles
+                .Where(v => v.Price > price.Value)
+                .OrderByDescending(v => v.Price);
+        }
+        else
+        {
+            vehicles = vehicles.OrderByDescending(v => v.Price);
+        }
+
+        ViewBag.SearchPrice = price;
+
+        return View(await vehicles.ToListAsync());
+    }
+
+
     private bool VehicleExists(int? vehicleid)
     {
         return _context.Vehicles.Any(e => e.VehicleId == vehicleid);
