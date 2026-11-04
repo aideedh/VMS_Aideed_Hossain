@@ -1,6 +1,5 @@
-﻿
-using System;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace VMS_Aideed_Hossain.Models
 {
@@ -13,9 +12,11 @@ namespace VMS_Aideed_Hossain.Models
         Coupe
     }
 
+    [Table("VehicleInfo")]
     public class Vehicle
     {
-        public int Id { get; set; }
+        [Key]
+        public int VehicleId { get; set; }
 
         [Required]
         [StringLength(50)]
